@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Marks</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            width: 500px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1 {
+            color: blue;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 12px;
+        }
+
+        th {
+            background: blue;
+            color: white;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        #result {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Marks Portal</h1>
+    <h2>View Marks</h2>
+
+    <p>Student Name: Ethan</p>
+    <p>Register Number: 101</p>
+
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+        </tr>
+        <tr><td>Tamil</td><td>85</td></tr>
+        <tr><td>English</td><td>90</td></tr>
+        <tr><td>Maths</td><td>95</td></tr>
+        <tr><td>Science</td><td>88</td></tr>
+        <tr><td>Computer Science</td><td>92</td></tr>
+    </table>
+
+    <button onclick="viewMarks()">View Result</button>
+
+    <h3 id="total"></h3>
+    <h3 id="average"></h3>
+    <h3 id="result"></h3>
+
+</div>
+
+<script>
+function viewMarks() {
+
+    let marks = [85, 90, 95, 88, 92];
+
+    let total = 0;
+
+    for (let i = 0; i < marks.length; i++) {
+        total += marks[i];
+    }
+
+    let average = total / marks.length;
+
+    document.getElementById("total").innerHTML =
+        "Total Marks: " + total;
+
+    document.getElementById("average").innerHTML =
+        "Average: " + average.toFixed(2) + "%";
+
+    document.getElementById("result").innerHTML =
+        average >= 50 ? "Result: PASS" : "Result: FAIL";
+}
+</script>
+
+</body>
+</html>
